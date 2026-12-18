@@ -5,6 +5,25 @@ dates are when the change was made.
 
 ## [Unreleased]
 
+### Added
+- **Lean formalization of the math document** (2026-12-18): `lean/` (Lean 4.36.0 + Mathlib) proves the
+  mathematical claims of the math document (softmax identities, Gibbs' inequality, the 37/256 winner-rule
+  tail, school-age bounds, quantile scaling, share identities, 50-release fold invariants). Builds with
+  `lake build`, no `sorry`. Claim map in `lean/README.md`.
+- **Simple share models study** (2026-12-10): `research/simple_models/` backtests five simple models
+  against naive; all fail AS-20.
+- **Repo map and math-document audit** (2026-12-10): `docs/repo_map_and_math_audit.md`.
+- **Revised math document** (2026-12-10): `docs/math_methods_and_principles_2026-12-10.pdf`.
+- **Property-based tests linking the code to the math document** (2026-12-10): `tests/test_properties.py`
+  uses Hypothesis to check, on generated inputs, the statements of the math document the code implements:
+  shares add to 1 (§2, §3, §5), Gibbs' inequality for the log score (§3), Dirichlet-multinomial mean and
+  variance by simulation (§5), the moment fit of κ inverting (n + κ)/(1 + κ) (§5), softmax identities and
+  ρ = 1, α = 0 reproducing naive (§6), ordered scenarios and percentiles commuting with f (§10, §12),
+  school-age never above releases (§12), the 50-release rule losing no child (§12), and whole scenario tables
+  passing the app's contract checks. Two known gaps are recorded as strict xfails: `fit_kappa` raises
+  instead of returning κ = 1 when misses exceed what κ = 1 allows, and λ from ORR's counts can fall below
+  the documented 8/13. `hypothesis` added to `requirements.txt`.
+
 ### Changed
 - **Fork notes reworded** (2026-11-19): the README, the app's About text, the model card,
   `src/scenario_contract.py`, the register and this changelog describe the fork more briefly. No code,
