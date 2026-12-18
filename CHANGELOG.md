@@ -6,6 +6,14 @@ dates are when the change was made.
 ## [Unreleased]
 
 ### Added
+- **Lean formalization of the math document** (2026-12-18): `lean/` (Lean 4.36.0 + Mathlib) proves the
+  mathematical claims of the math document (softmax identities, Gibbs' inequality, the 37/256 winner-rule
+  tail, school-age bounds, quantile scaling, share identities, 50-release fold invariants). Builds with
+  `lake build`, no `sorry`. Claim map in `lean/README.md`.
+- **Simple share models study** (2026-12-10): `research/simple_models/` backtests five simple models
+  against naive; all fail AS-20.
+- **Repo map and math-document audit** (2026-12-10): `docs/repo_map_and_math_audit.md`.
+- **Revised math document** (2026-12-10): `docs/math_methods_and_principles_2026-12-10.pdf`.
 - **Property-based tests linking the code to the math document** (2026-12-10): `tests/test_properties.py`
   uses Hypothesis to check, on generated inputs, the statements of the math document the code implements:
   shares add to 1 (§2, §3, §5), Gibbs' inequality for the log score (§3), Dirichlet-multinomial mean and
